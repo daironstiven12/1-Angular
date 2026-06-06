@@ -1,0 +1,74 @@
+@if (loading) {
+  <div class="loading">
+    <div class="spinner"></div>
+    <p>Cargando series...</p>
+  </div>
+} @else if (error) {
+  <div class="error">
+    <div class="icon">⚠</div>
+    <h2>Error al cargar</h2>
+    <p>No se pudieron obtener las series. Verifica tu conexión.</p>
+    <button (click)="ngOnInit()">Reintentar</button>
+  </div>
+} @else {
+  @if (heroShow) {
+    <section class="hero"
+      [style.background-image]="heroShow.backdropUrl !== 'assets/no-backdrop.jpg' ? 'url(' + heroShow.backdropUrl + ')' : 'linear-gradient(135deg, #0a0a0a, #1a1a2e)'"
+    >
+      <div class="hero-grad"></div>
+      <div class="container hero-content">
+        <h1>{{ heroShow.name }}</h1>
+        <div class="hero-meta">
+          <span>★ {{ heroShow.voteFormatted }}</span>
+          <span>{{ heroShow.year }}</span>
+          @for (g of heroShow.genres.slice(0,3); track g) { <span class="genre">{{ g }}</span> }
+        </div>
+        <p>{{ heroShow.summaryPlain | slice:0:250 }}</p>
+        <div class="hero-actions">
+          <a [routerLink]="['/movie', heroShow.id]" class="btn-primary">▶ Ver Detalle</a>
+          <button class="btn-secondary" (click)="onToggleFavorite(heroShow)">
+            {{ isFavorite(heroShow.id) ? '♥ Quitar' : '♡ Favorito' }}
+          </button>
+        </div>
+      </div>
+    </section>
+  }
+
+  <div class="container">
+    <section class="section">
+      <div class="section-header"><div class="section-line"></div><h2>Mejor Calificadas</h2></div>
+      <div class="grid">
+        @for (m of topRated; track m.id) {
+          <app-movie-card [movie]="m" [isFavorite]="isFavorite(m.id)" (toggleFavorite)="onToggleFavorite($event)" />
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header"><div class="section-line"></div><h2>Acción y Aventura</h2></div>
+      <div class="grid">
+        @for (m of actionShows; track m.id) {
+          <app-movie-card [movie]="m" [isFavorite]="isFavorite(m.id)" (toggleFavorite)="onToggleFavorite($event)" />
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header"><div class="section-line"></div><h2>Drama</h2></div>
+      <div class="grid">
+        @for (m of dramaShows; track m.id) {
+          <app-movie-card [movie]="m" [isFavorite]="isFavorite(m.id)" (toggleFavorite)="onToggleFavorite($event)" />
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header"><div class="section-line"></div><h2>Estrenos Recientes</h2></div>
+      <div class="grid">
+        @for (m of recentShows; track m.id) {
+          <app-movie-card [movie]="m" [isFavorite]="isFavorite(m.id)" (toggleFavorite)="onToggleFavorite($event)" />
+        }
+      </div>
+    </section>
+  </div>
+}

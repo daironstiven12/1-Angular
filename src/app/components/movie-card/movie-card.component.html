@@ -1,0 +1,20 @@
+<div class="card">
+  <a [routerLink]="['/movie', movie.id]">
+    <div class="poster">
+      <img [src]="movie.posterUrl" [alt]="movie.name" loading="lazy">
+      <div class="overlay">
+        <span class="badge">★ {{ movie.voteFormatted }}</span>
+        <span class="year">{{ movie.year }}</span>
+      </div>
+    </div>
+    <div class="info">
+      <h3>{{ movie.name }}</h3>
+    </div>
+  </a>
+  <button
+    class="fav-btn"
+    [class.active]="isFavorite"
+    (click)="onToggleFavorite()"
+    [attr.aria-label]="isFavorite ? 'Quitar favorito' : 'Agregar favorito'"
+  >{{ isFavorite ? '♥' : '♡' }}</button>
+</div>

@@ -1,0 +1,66 @@
+@if (show) {
+  <div class="container-detail">
+    @if (show.backdropUrl !== 'assets/no-backdrop.jpg') {
+      <div class="backdrop-wrap">
+        <img [src]="show.backdropUrl" [alt]="show.name">
+        <div class="backdrop-overlay"></div>
+      </div>
+    }
+
+    <button class="back-btn" (click)="goBack()">← Volver</button>
+
+    <div class="container content">
+      <div class="grid-detail">
+        <div>
+          <img [src]="show.posterUrl" [alt]="'Póster de ' + show.name" class="poster-detail">
+        </div>
+
+        <div>
+          <h1>{{ show.name }}</h1>
+
+          <div class="meta">
+            <span><strong>★ {{ show.voteFormatted }}</strong></span>
+            <span class="sep">•</span>
+            <span>{{ show.year }}</span>
+            <span class="sep">•</span>
+            <span>{{ show.language }}</span>
+            <span class="sep">•</span>
+            <span>{{ show.status }}</span>
+          </div>
+
+          @if (show.rating.average) {
+            <div class="rating-row">
+              <span class="num">{{ show.voteFormatted }}</span>
+              <div class="bar"><div class="bar-fill" [style.width.%]="(show.rating.average / 10) * 100"></div></div>
+              <span class="label">/ 10</span>
+            </div>
+          }
+
+          <div class="genres">
+            @for (g of show.genres; track g) { <span>{{ g }}</span> }
+          </div>
+
+          @if (show.summaryPlain) {
+            <h3>Resumen</h3>
+            <p class="desc">{{ show.summaryPlain }}</p>
+          }
+
+          <div class="info-grid">
+            <div class="item"><span class="label">Idioma</span><span class="value">{{ show.language || 'N/A' }}</span></div>
+            <div class="item"><span class="label">Estreno</span><span class="value">{{ show.premiered || 'N/A' }}</span></div>
+            <div class="item"><span class="label">Estado</span><span class="value">{{ show.status || 'N/A' }}</span></div>
+            <div class="item"><span class="label">Géneros</span><span class="value">{{ show.genres.join(', ') || 'N/A' }}</span></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-fav" [class.active]="isFavorite" (click)="toggleFavorite()">
+              {{ isFavorite ? '♥ Quitar de Favoritos' : '♡ Agregar a Favoritos' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="loading-txt"><p>Cargando detalles...</p></div>
+}

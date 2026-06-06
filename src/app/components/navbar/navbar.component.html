@@ -1,0 +1,31 @@
+<nav class="navbar" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="logo" routerLink="/" aria-label="DsMovie inicio">
+      <span class="logo-ds">Ds</span><span class="logo-movie">Movie</span>
+    </a>
+
+    <button class="hamburger" (click)="toggleMenu()" [class.open]="menuOpen" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-right" [class.open]="menuOpen">
+      <div class="nav-links">
+        <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">Inicio</a>
+        <a class="nav-link" routerLink="/favorites" routerLinkActive="active" (click)="closeMenu()">Favoritos</a>
+      </div>
+
+      <form class="search-form" (ngSubmit)="onSearch()" role="search">
+        <input
+          class="search-input"
+          type="search"
+          placeholder="Buscar..."
+          [(ngModel)]="searchQuery"
+          name="search"
+          autocomplete="off"
+          aria-label="Buscar series"
+        >
+        <button class="search-btn" type="submit">Buscar</button>
+      </form>
+    </div>
+  </div>
+</nav>
